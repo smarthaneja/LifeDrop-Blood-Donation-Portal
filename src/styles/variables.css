@@ -1,0 +1,14 @@
+:root {
+  --primary: #c11235; --primary-dark: #a30f2d; --primary-light: #ffe8ed;
+  --navy: #0f172a; --background: #f8f7f5; --surface: #ffffff; --surface-alt: #f1efeb;
+  --text: #172033; --text-muted: #64748b; --border: #e5e7eb;
+  --success: #16a34a; --warning: #f59e0b; --glass: rgba(255,255,255,.78);
+  --radius-sm: 10px; --radius-md: 16px; --radius-lg: 24px; --radius-pill: 999px;
+  --shadow-sm: 0 4px 15px rgba(15,23,42,.06); --shadow-md: 0 10px 30px rgba(15,23,42,.10); --shadow-lg: 0 20px 50px rgba(193,18,53,.18);
+  --font-head: "Manrope", system-ui, sans-serif; --font-body: "Inter", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --background: #0f172a; --surface: #1e293b; --surface-alt: #111827;
+  --text: #f8fafc; --text-muted: #94a3b8; --border: #334155; --primary-light: #3b1320; --glass: rgba(15,23,42,.8);
+  --shadow-sm: 0 4px 15px rgba(0,0,0,.3); --shadow-md: 0 10px 30px rgba(0,0,0,.4);
+}

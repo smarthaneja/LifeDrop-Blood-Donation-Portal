@@ -1,0 +1,19 @@
+@media (max-width: 1180px) { .grid-5 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 960px) {
+  .hamburger { display: inline-block; }
+  .nav-links { position: fixed; top: 72px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--surface); padding: 1rem; margin: 0; border-bottom: 1px solid var(--border); transform: translateY(-120%); transition: transform .3s; box-shadow: var(--shadow-md); }
+  .nav-links.open { transform: none; }
+  .nav-links li { padding: .6rem 0; }
+  .hero, .auth, .split { grid-template-columns: 1fr; }
+  .hero-visual { height: 360px; }
+  .grid-4, .timeline { grid-template-columns: repeat(2, 1fr); } .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .search-form { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .grid-3, .grid-4, .grid-5, .timeline, .form-grid, .search-form, .footer-grid { grid-template-columns: 1fr; }
+  .hero-visual { height: 320px; } .ring-2 { width: 280px; height: 280px; } .impact-card { transform: scale(.9); }
+  .btn-row .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
