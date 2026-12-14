@@ -1,6 +1,7 @@
 import { Navigate } from "react-router-dom";
 import Button from "../components/Button.jsx";
 import { demoDonor, donationHistory } from "../data/mockData.js";
+import { getMyRequests } from "../services/api.js";
 import { useApp } from "../context/AppContext.jsx";
 
 export default function Dashboard() {
@@ -10,6 +11,7 @@ export default function Dashboard() {
 
   // Demo only: read the donor saved by the Register page (if any).
   const saved = JSON.parse(localStorage.getItem("donor") || "null");
+  const myRequests = getMyRequests();
   const pledges = JSON.parse(localStorage.getItem("pledges") || "[]");
   // A newly registered donor starts with an empty history; the demo donor sees the sample history.
   const history = [...pledges, ...(saved ? [] : donationHistory)];
@@ -20,7 +22,7 @@ export default function Dashboard() {
   const donor = { ...demoDonor, ...(saved && { name: saved.name, bloodGroup: saved.bloodGroup }), totalDonations: completed.length, livesSupported: completed.length * 3, nextEligibleDays };
   const progress = Math.round(((90 - donor.nextEligibleDays) / 90) * 100);
   const cards = [["Blood Group", donor.bloodGroup], ["Total Donations", donor.totalDonations], ["Lives Supported", donor.livesSupported], ["Donor Status", donor.nextEligibleDays === 0 ? "Eligible Now" : donor.status]];
-  const actions = [["🔎", "Find Blood", "/find-blood"], ["🩸", "Donate Now", "/register"], ["📣", "View Campaigns", "/#campaigns"], ["💬", "Contact Support", "/contact"]];
+  const actions = [["🆘", "Request Blood", "/request-blood"], ["🔎", "Find Blood", "/find-blood"], ["🩸", "Donate Now", "/register"], ["📣", "View Campaigns", "/#campaigns"], ["💬", "Contact Support", "/contact"]];
 
   return (
     <section className="page container">
@@ -33,7 +35,18 @@ export default function Dashboard() {
         <p className="muted small">Sample figures. Real eligibility is decided by medical professionals.</p>
       </div>
       <h2>Quick Actions</h2>
-      <div className="grid grid-4">{actions.map(([i, t, to]) => <div key={t} className="card feature-card"><div className="icon-box" aria-hidden="true">{i}</div><Button to={to} variant="outline">{t}</Button></div>)}</div>
+      <div className="grid grid-5">{actions.map(([i, t, to]) => <div key={t} className="card feature-card"><div className="icon-box" aria-hidden="true">{i}</div><Button to={to} variant="outline">{t}</Button></div>)}</div>
+      <h2>My Blood Requests</h2>
+      <div className="table-wrap card">
+        <table>
+          <thead><tr><th>Date</th><th>Patient</th><th>Hospital</th><th>Blood Group</th><th>Units</th><th>Status</th></tr></thead>
+          <tbody>{myRequests.length === 0 && <tr><td colSpan="6">No requests yet. Use Request Blood to post one.</td></tr>}
+          {myRequests.map((r) => (
+            <tr key={r.id}><td>{r.date}</td><td>{r.patientName}</td><td>{r.hospital}, {r.city}</td><td>{r.bloodGroup}</td><td>{r.units}</td>
+              <td><span className={`status status-${r.urgency.toLowerCase()}`}>{r.urgency}</span></td></tr>
+          ))}</tbody>
+        </table>
+      </div>
       <h2>Donation History</h2>
       <div className="table-wrap card">
         <table>

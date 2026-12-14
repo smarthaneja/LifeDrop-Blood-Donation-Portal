@@ -6,7 +6,7 @@ import { useApp } from "../context/AppContext.jsx";
 
 const links = [
   { to: "/", label: "Home" }, { to: "/find-blood", label: "Find Blood" },
-  { to: "/register", label: "Donate" }, { to: "/dashboard", label: "Dashboard" }, { to: "/contact", label: "Contact" },
+  { to: "/request-blood", label: "Request Blood" }, { to: "/register", label: "Donate" }, { to: "/dashboard", label: "Dashboard" }, { to: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {

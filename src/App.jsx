@@ -6,6 +6,7 @@ import Home from "./pages/Home.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import FindBlood from "./pages/FindBlood.jsx";
+import RequestBlood from "./pages/RequestBlood.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Contact from "./pages/Contact.jsx";
 import Logout from "./pages/Logout.jsx";
@@ -22,6 +23,7 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/find-blood" element={<FindBlood />} />
+          <Route path="/request-blood" element={<RequestBlood />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/logout" element={<Logout />} />
