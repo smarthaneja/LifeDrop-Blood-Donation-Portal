@@ -6,7 +6,18 @@ import { bloodGroups } from "../data/mockData.js";
 import { useApp } from "../context/AppContext.jsx";
 
 const empty = { name: "", dob: "", age: "", gender: "", phone: "", email: "", bloodGroup: "", weight: "", city: "", location: "", address: "" };
-const required = ["name", "dob", "age", "gender", "phone", "email", "bloodGroup", "weight", "city"];
+const required = ["name", "dob", "gender", "phone", "email", "bloodGroup", "weight", "city"];
+
+// Calculates age (in full years) from a date of birth like "2005-08-21".
+function calculateAge(dob) {
+  const [year, month, day] = dob.split("-").map(Number);
+  const today = new Date();
+  let age = today.getFullYear() - year;
+  // If the birthday has not come yet this year, subtract 1.
+  const birthdayPassed = today.getMonth() + 1 > month || (today.getMonth() + 1 === month && today.getDate() >= day);
+  if (!birthdayPassed) age = age - 1;
+  return age;
+}
 
 export default function Register() {
   const { login: onLogin } = useApp(); // useContext
@@ -15,7 +26,13 @@ export default function Register() {
   const [success, setSuccess] = useState(false);
   const navigate = useNavigate();
 
-  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    const updated = { ...formData, [name]: value };
+    // Age is taken directly from the date of birth, so the user cannot type it.
+    if (name === "dob") updated.age = value ? String(calculateAge(value)) : "";
+    setFormData(updated);
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -23,6 +40,11 @@ export default function Register() {
     required.forEach((f) => { if (!String(formData[f]).trim()) newErrors[f] = "This field is required."; });
     if (formData.email && !/\S+@\S+\.\S+/.test(formData.email)) newErrors.email = "Enter a valid email.";
     if (formData.phone && !/^\d{10}$/.test(formData.phone)) newErrors.phone = "Enter a 10-digit phone number.";
+    if (formData.dob) {
+      const age = calculateAge(formData.dob);
+      if (age < 0) newErrors.dob = "Date of birth cannot be in the future.";
+      else if (age < 18 || age > 65) newErrors.age = "Only people aged 18 to 65 can donate blood.";
+    }
     setErrors(newErrors);
     if (Object.keys(newErrors).length > 0) return;
     // Demo only: saving donor info in localStorage because there is no backend.
@@ -49,7 +71,7 @@ export default function Register() {
           <fieldset><legend>Personal Information</legend>
             <div className="form-grid">
               {field("name", "Full Name")}{field("dob", "Date of Birth", "date")}
-              {field("age", "Age", "number", { min: 1 })}
+              {field("age", "Age (auto-filled from DOB)", "number", { readOnly: true })}
               <div className="field"><label htmlFor="gender">Gender</label>
                 <select id="gender" name="gender" value={formData.gender} onChange={handleChange}>
                   <option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select>
